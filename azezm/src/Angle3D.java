@@ -22,4 +22,14 @@ public class Angle3D {
     }
 
     public void translate(Angle3D angle) { translate(angle.a, angle.b); }
+
+    public void invert() { a = -a; b = -b; }
+
+    @Override
+    public String toString() {
+        return "Angle3D{" +
+                "a=" + a +
+                ", b=" + b +
+                '}';
+    }
 }

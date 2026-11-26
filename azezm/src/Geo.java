@@ -11,8 +11,19 @@ public class Geo {
 //        return Math.sin(Math.toRadians(x));
 //    }
 
-    static Point AxisHomoTranslation(double x, double y, double k, int w, int h) {
-        return new Point((int)((x - w/2) *k + w/2), (int)((y - h/2) * k + h/2));
+    public static Point AxisHomoTranslation(double z, double y, double k, int w, int h) {
+        if (k < 0) return new Point(-1000, -1000);              //если точка ЗА камерой - не рисуем
+        return new Point((int)(w/2 + z*k), (int)(h/2 - y*k));
+    }
+
+    public static double signum (double d) {
+        if (d == 0) return 1;
+        return Math.signum(d);
+    }
+
+    public static double signum (double x, double z) {
+        if (x == 0) return signum(z);
+        return signum(x);
     }
 
 }

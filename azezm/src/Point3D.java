@@ -55,16 +55,31 @@ public class Point3D {
 
     public void sphereTranslation(Angle3D angle) {
 
-        //Выражаем расположение точки относительно сферы через углы a и b
-        double d = dist();
-        double a = Math.asin(y/d);
-        double b = Math.asin(z/(d*Math.cos(a)));
+        angle.invert();             //Из относительности расположения
+        //Выражаем расположение точки относительно сферы через углы a и b (вертим точку вокруг сферы с центром O)
+        double r = dist();          //r = радиус сферы
+        double arcA = Math.asin(Math.abs(y)/r);
+        //double a = arcA + Math.signum(y) * (1 - Math.signum(x)) * (Math.PI / 4 - arcA);
+        //double b = arcB + Math.signum(y) * (1 - Math.signum(z)) * (Math.PI / 4 - arcB);
+        double a = Math.signum(y) * (arcA + (1 - Geo.signum(x, z)) * (Math.PI / 2 - arcA));
+        double arcB = Math.asin(Math.abs(z)/(r*Math.cos(a)));
+        double b = Math.signum(z) * (arcB + (1 - Geo.signum(x)) * (Math.PI / 2 - arcB));
+
+        //System.out.println(x + " " + Math.toDegrees(arcA) + " " + Math.toDegrees(arcA + Geo.signum(y) * (1 - Geo.signum(x , z)) * (Math.PI / 2 - arcA)));
+
+        //System.out.println(y);
+
+        //System.out.println(Math.toDegrees(arcB) + " " + (Geo.signum(y) * (1 - Geo.signum(x , z)) / 2) + " " + " " + Math.toDegrees(a));     //Math.toDegrees(Math.PI / 2 - arcA) +
+
+        System.out.println(Math.toDegrees(a) + " " + Math.toDegrees(b));
+
+        //System.out.println(angle.toString());
 
         angle.translate(a, b);
 
-        x = d * Math.cos(angle.a) * Math.cos(angle.b);
-        y = d * Math.sin(angle.a);
-        z = d * Math.cos(angle.a) * Math.sin(angle.b);
+        x = r * Math.cos(angle.a) * Math.cos(angle.b);
+        y = r * Math.sin(angle.a);
+        z = r * Math.cos(angle.a) * Math.sin(angle.b);
     }
 
     public void paint(Graphics g, double FOV, int w) {
@@ -72,11 +87,11 @@ public class Point3D {
         double side = 2 * Math.tan(FOV) * x;
         double koeff = w/side;
 
-        //System.out.println(w + " " + koeff);
+        //System.out.println(w + " " + side);
 
-        Point homo = Geo.AxisHomoTranslation(z + w/2, y + w/2, koeff, w, w);
+        Point homo = Geo.AxisHomoTranslation(z, y, koeff, w, w);
 
-        System.out.println(homo.toString());
+        //System.out.println(homo.toString());
 
         g.setColor(Color.WHITE);
 

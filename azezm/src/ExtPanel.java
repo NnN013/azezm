@@ -29,7 +29,7 @@ public class ExtPanel extends JPanel implements KeyEventDispatcher {
         this.world = world;
         this.player = player;
 
-        for (Point3D p: world) { p.translate(player ,1); }
+        for (Point3D p: world) { p.translate(player ,1); }          //Смещаем все точки на стартовую позицию игрока (т.к. дальнеший просчёт будет строиться на относительном перемещении)
 
     }
 
@@ -49,15 +49,15 @@ public class ExtPanel extends JPanel implements KeyEventDispatcher {
 
         switch (keyCode) {
 
-            case 37: { plAngChange.translate(0, sense); break; }            //LEFT
+            case 37: { plAngChange.translate(0, -sense); break; }            //LEFT
             case 38: { plAngChange.translate(sense, 0); break; }           //UP
-            case 39: { plAngChange.translate(0, -sense); break; }            //RIGHT
+            case 39: { plAngChange.translate(0, sense); break; }            //RIGHT
             case 40: { plAngChange.translate(-sense, 0); break; }           //DOWN
 
             case 87: { playerSpd.x = pSpd; break; }            //W
             case 83: { playerSpd.x = -pSpd; break; }           //S
-            case 65: { playerSpd.z = pSpd; break; }            //A
-            case 68: { playerSpd.z = -pSpd; break; }           //D
+            case 65: { playerSpd.z = -pSpd; break; }            //A
+            case 68: { playerSpd.z = pSpd; break; }           //D
             case 81: { playerSpd.y = -pSpd; break; }            //Q
             case 69: { playerSpd.y = pSpd; break; }           //E
             case 0: { playerSpd.set(0, 0, 0); break; }
