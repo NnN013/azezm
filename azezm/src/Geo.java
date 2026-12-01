@@ -21,9 +21,4 @@ public class Geo {
         return Math.signum(d);
     }
 
-    public static double signum (double x, double z) {
-        if (x == 0) return signum(z);
-        return signum(x);
-    }
-
 }

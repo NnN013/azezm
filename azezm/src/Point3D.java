@@ -58,28 +58,28 @@ public class Point3D {
         angle.invert();             //Из относительности расположения
         //Выражаем расположение точки относительно сферы через углы a и b (вертим точку вокруг сферы с центром O)
         double r = dist();          //r = радиус сферы
-        double arcA = Math.asin(Math.abs(y)/r);
-        //double a = arcA + Math.signum(y) * (1 - Math.signum(x)) * (Math.PI / 4 - arcA);
-        //double b = arcB + Math.signum(y) * (1 - Math.signum(z)) * (Math.PI / 4 - arcB);
-        double a = Math.signum(y) * (arcA + (1 - Geo.signum(x, z)) * (Math.PI / 2 - arcA));
-        double arcB = Math.asin(Math.abs(z)/(r*Math.cos(a)));
-        double b = Math.signum(z) * (arcB + (1 - Geo.signum(x)) * (Math.PI / 2 - arcB));
+        //double a = Math.atan(y/x) - Math.PI/2*(1 - Geo.signum(y));
+        double a = Math.atan(y/x) + Geo.signum(y) * Math.PI/2*(1 - Geo.signum(x));
+        //double a = Math.atan(y/x);              //поворотка по 180* (-90 - 90)
 
-        //System.out.println(x + " " + Math.toDegrees(arcA) + " " + Math.toDegrees(arcA + Geo.signum(y) * (1 - Geo.signum(x , z)) * (Math.PI / 2 - arcA)));
+        double ra = Math.sqrt(x*x + y*y);
+        angle.translate(a, 0);
 
-        //System.out.println(y);
+        x = ra * Math.cos(angle.a);
+        y = ra * Math.sin(angle.a);
 
-        //System.out.println(Math.toDegrees(arcB) + " " + (Geo.signum(y) * (1 - Geo.signum(x , z)) / 2) + " " + " " + Math.toDegrees(a));     //Math.toDegrees(Math.PI / 2 - arcA) +
+        double b = Math.atan(z/x) + Geo.signum(z) * Math.PI/2*(1 - Geo.signum(x));
+        //double b = Math.atan(z/x);          //поворотка по 180* (-90 - 90)
 
-        System.out.println(Math.toDegrees(a) + " " + Math.toDegrees(b));
+        double rb = Math.sqrt(x*x + z*z);
+        angle.translate(0, b);
 
-        //System.out.println(angle.toString());
+        x = rb * Math.cos(angle.b);
+        z = rb * Math.sin(angle.b);
 
-        angle.translate(a, b);
 
-        x = r * Math.cos(angle.a) * Math.cos(angle.b);
-        y = r * Math.sin(angle.a);
-        z = r * Math.cos(angle.a) * Math.sin(angle.b);
+        System.out.println(r + " " + Math.toDegrees(angle.a) + " " + Math.toDegrees(angle.b));
+
     }
 
     public void paint(Graphics g, double FOV, int w) {

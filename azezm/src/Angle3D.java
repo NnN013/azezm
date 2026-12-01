@@ -28,8 +28,8 @@ public class Angle3D {
     @Override
     public String toString() {
         return "Angle3D{" +
-                "a=" + a +
-                ", b=" + b +
+                "a=" + Math.toDegrees(a) +
+                ", b=" + Math.toDegrees(b) +
                 '}';
     }
 }
